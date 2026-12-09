@@ -1,0 +1,179 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    color: #1a1a1a;
+    background-color: #f5f7fa;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 0.75rem 1rem;
+    padding: 1.5rem max(1rem, calc((100% - 60rem) / 2));
+    color: #fff;
+    background-color: #123052;
+}
+
+header > a {
+    grid-column: 1 / -1;
+    justify-self: start;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2rem;
+    line-height: 1.2;
+}
+
+nav ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+nav ul[hidden] {
+    display: none;
+}
+
+nav button:not([hidden]) {
+    display: block;
+    margin-left: auto;
+}
+
+nav button {
+    margin-bottom: 0.5rem;
+    background-color: #123052;
+    border-color: #fff;
+}
+
+nav a {
+    display: inline-block;
+    padding: 0.25rem 0;
+    font-weight: bold;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+}
+
+nav a:hover {
+    text-decoration-thickness: 3px;
+}
+
+main, footer {
+    max-width: 60rem;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+a {
+    color: #003e8a;
+}
+
+header a {
+    color: #fff;
+}
+
+:focus-visible {
+    outline: 3px solid #003e8a;
+    outline-offset: 3px;
+}
+
+header :focus-visible {
+    outline-color: #fff;
+}
+
+#project-filters:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+#project-filters button[aria-pressed="true"] {
+    color: #003e8a;
+    background-color: #fff;
+    outline: 2px solid #003e8a;
+    outline-offset: -3px;
+}
+
+.project-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.project {
+    margin: 0;
+}
+
+.project img {
+    display: block;
+    width: 100%;
+    height: 12rem;
+    object-fit: cover;
+}
+
+dialog {
+    max-width: min(90vw, 60rem);
+    max-height: 90vh;
+    padding: 1rem;
+    border: 1px solid #595959;
+}
+
+dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+dialog img {
+    display: block;
+    max-width: 100%;
+    max-height: 70vh;
+    margin-top: 1rem;
+    object-fit: contain;
+}
+
+form {
+    display: grid;
+    gap: 0.5rem;
+    max-width: 30rem;
+}
+
+input, textarea, button {
+    font: inherit;
+}
+
+input, textarea {
+    padding: 0.5rem;
+    color: #1a1a1a;
+    background-color: #fff;
+    border: 1px solid #595959;
+}
+
+[aria-invalid="true"] {
+    border-color: #a00000;
+}
+
+.field-error {
+    color: #a00000;
+}
+
+.field-error:empty {
+    display: none;
+}
+
+button {
+    justify-self: start;
+    padding: 0.5rem 1rem;
+    color: #fff;
+    background-color: #003e8a;
+    border: 1px solid #003e8a;
+    cursor: pointer;
+}

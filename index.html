@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Website</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+    
+</head>
+<body>
+    <header>
+        <a href="#main">Skip to main content</a>
+        <h1>Website Header</h1>
+        <nav role="navigation" aria-label="Main navigation">
+            <button type="button" id="menu-toggle" aria-controls="navigation-menu" aria-expanded="true" hidden>
+                <span aria-hidden="true">&#9776;</span> Menu
+            </button>
+            <ul id="navigation-menu">
+                <li><a href="#about">About Me</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main id="main">
+    <section id="about" aria-labelledby="about-heading">
+        <h2 id="about-heading">About Me</h2>
+        <p>This is the content of the section.</p>  
+    </section>
+    <section id="projects" aria-labelledby="projects-heading">
+        <h2 id="projects-heading">Projects</h2>
+        <div id="project-filters" role="group" aria-label="Filter project images" hidden>
+            <button type="button" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" data-filter="photography" aria-pressed="false">Photography</button>
+            <button type="button" data-filter="illustration" aria-pressed="false">Illustration</button>
+        </div>
+        <div class="project-gallery">
+            <figure class="project" data-category="photography">
+                <a href="../PortfolioProject/images/image1.jpg">
+                    <img src="../PortfolioProject/images/image1.jpg" alt="Close-up of JavaScript and SQL code on a screen">
+                </a>
+                <figcaption>Code close-up</figcaption>
+            </figure>
+            <figure class="project" data-category="photography">
+                <a href="../PortfolioProject/images/image2.jpg">
+                    <img src="../PortfolioProject/images/image2.jpg" alt="Desk with a laptop, keyboard, and monitor displaying code">
+                </a>
+                <figcaption>Development workspace</figcaption>
+            </figure>
+            <figure class="project" data-category="illustration">
+                <a href="../PortfolioProject/images/image3.png">
+                    <img src="../PortfolioProject/images/image3.png" alt="Illustration of code, cloud, devices, and software testing icons">
+                </a>
+                <figcaption>Software development illustration</figcaption>
+            </figure>
+        </div>
+        <dialog id="project-lightbox" aria-label="Project image">
+            <button type="button" id="close-lightbox">Close image</button>
+            <img id="lightbox-image" alt="">
+        </dialog>
+    </section>
+    <section id="skills" aria-labelledby="skills-heading">
+        <h2 id="skills-heading">Skills</h2>
+        <ul>
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+        </ul>
+    </section>
+    <article>
+        <h2>Article Title</h2>
+        <p>This is the content of the article.</p>
+    </article>
+    <section id="contact" aria-labelledby="contact-heading">
+        <h2 id="contact-heading">Contact</h2>
+        <p>This is the contact section.</p>
+        <form id="contact-form">
+            <label for="name">Name (required):</label>
+            <input type="text" id="name" name="name" required aria-describedby="name-error">
+            <span class="field-error" id="name-error" aria-live="polite"></span>
+            <label for="email">Email (required):</label>
+            <input type="email" id="email" name="email" required aria-describedby="email-error">
+            <span class="field-error" id="email-error" aria-live="polite"></span>
+            <label for="message">Message (required):</label>
+            <textarea id="message" name="message" required aria-describedby="message-error"></textarea>
+            <span class="field-error" id="message-error" aria-live="polite"></span>
+            <button type="submit">Send Message</button>
+        </form>
+    </section>
+    </main>
+    <footer>
+        <p>Footer content goes here.</p>
+    </footer>
+</body>
+</html>
